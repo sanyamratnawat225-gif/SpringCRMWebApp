@@ -20,27 +20,33 @@ public class CustomerController {
     @Autowired
     private ICustomerService service;
 
-    // READ: Display all customers
-    @GetMapping("/cxinfo")
-    public String getAllcxData(Model model) {
-
-        List<Customer> cxList = service.getCustomerInfo();
-
-        model.addAttribute("customerList", cxList);
-
-        return "CustomerInfo";
+    // HOME PAGE - Display all customers
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/cxinfo";
     }
 
-    // CREATE: Open registration form
+    // READ - Display all customers
+    @GetMapping("/cxinfo")
+    public String getAllCustomers(Model model) {
+
+        List<Customer> customerList = service.getCustomerInfo();
+
+        model.addAttribute("customerList", customerList);
+
+        return "customerlist";
+    }
+
+    // CREATE - Open add customer form
     @GetMapping("/addCustomer")
     public String showCustomerForm(Model model) {
 
         model.addAttribute("customer", new Customer());
 
-        return "CustomerForm";
+        return "showform";
     }
 
-    // CREATE: Submit registration form
+    // CREATE - Save new customer
     @PostMapping("/registerCustomer")
     public String registerCustomer(
             @ModelAttribute("customer") Customer customer) {
@@ -50,7 +56,7 @@ public class CustomerController {
         return "redirect:/cxinfo";
     }
 
-    // UPDATE: Open edit form
+    // UPDATE - Open edit customer form
     @GetMapping("/editCustomer")
     public String editCustomer(
             @RequestParam("id") Integer id,
@@ -67,7 +73,7 @@ public class CustomerController {
         return "UpdateCustomer";
     }
 
-    // UPDATE: Submit edit form
+    // UPDATE - Save updated customer
     @PostMapping("/updateCustomer")
     public String updateCustomer(
             @ModelAttribute("customer") Customer customer) {
@@ -77,7 +83,7 @@ public class CustomerController {
         return "redirect:/cxinfo";
     }
 
-    // DELETE: Delete customer
+    // DELETE - Delete customer
     @GetMapping("/deleteCustomer")
     public String deleteCustomer(
             @RequestParam("id") Integer id) {
@@ -87,3 +93,4 @@ public class CustomerController {
         return "redirect:/cxinfo";
     }
 }
+
